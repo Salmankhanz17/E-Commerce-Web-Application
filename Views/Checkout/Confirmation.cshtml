@@ -1,0 +1,69 @@
+@model Order
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="text-center mb-4">
+    <div class="mb-3">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+    </div>
+    <h2 class="text-success">Order Confirmed!</h2>
+    <p class="lead">Thank you for your purchase. Your order has been placed successfully.</p>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Order Details</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Order Number:</strong> #@Model.Id</p>
+        <p><strong>Order Date:</strong> @Model.OrderDate.ToString("MMMM dd, yyyy hh:mm tt")</p>
+        <p><strong>Total Amount:</strong> $@Model.TotalAmount.ToString("F2")</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Shipping Information</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Name:</strong> @Model.ShippingFirstName @Model.ShippingLastName</p>
+        <p><strong>Address:</strong> @Model.ShippingAddress</p>
+        <p><strong>City:</strong> @Model.ShippingCity, @Model.ShippingState @Model.ShippingZipCode</p>
+        <p><strong>Phone:</strong> @Model.ShippingPhone</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Order Items</h5>
+    </div>
+    <div class="card-body">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>$@item.Price.ToString("F2")</td>
+                        <td>@item.Quantity</td>
+                        <td>$@((item.Price * item.Quantity).ToString("F2"))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="text-center">
+    <a asp-controller="Orders" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-primary">View Order Details</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Continue Shopping</a>
+</div>

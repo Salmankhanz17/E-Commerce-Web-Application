@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h2 class="mb-4">Login</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="mb-3">
+                <label for="username" class="form-label">Username *</label>
+                <input type="text" name="username" id="username" class="form-control" required />
+            </div>
+            
+            <div class="mb-3">
+                <label for="password" class="form-label">Password *</label>
+                <input type="password" name="password" id="password" class="form-control" required />
+            </div>
+            
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Login</button>
+                <a asp-action="Register" class="btn btn-link">Don't have an account? Register here</a>
+            </div>
+        </form>
+    </div>
+</div>
